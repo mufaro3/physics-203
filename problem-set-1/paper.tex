@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{physics,parskip}
+
+\begin{document}
+Consider a cubic container where each wall has area $A$ with side lengths $\ell^2 = A$ for volume $V = \ell^3$. Assume that one of the walls lies in the $yz$ plane such that only the $x$-component of a particle's velocity will be normal to this wall and that only elastic collisions occur with the wall. Further, assume that the cube is filled with only homogeneous gas, so $\overline{m}=m$ (all of the equations are still general if we were to replace $m$ with $\overline{m}$).
+\begin{enumerate}
+\item[1(a).] Pressure is defined as $P=\sum F/A$, or the total force from all collisions (within some time period) divided by the area of the wall, and the total force from all of the collisions can also be defined as the average force of any of the collisions $\overline{F}$ multiplied by the number of particles in the box $N$. Now, we have
+  \begin{equation}\label{eq:1}
+    P = \frac{\sum F}{A} = \frac{N\overline{F}}{A},
+  \end{equation}
+  and this makes the number of particles
+  \begin{equation*}
+    N = \frac{PA}{\overline{F}}
+  \end{equation*}
+  Therefore, we just need $\overline{F}$. Force is defined as the derivative of momentum, so for a discrete time interval $\Delta t$, we can discretize the force as well based on total change of momentum:
+  \begin{equation}\label{eq:2}
+    F = \dv{p}{t} = \frac{\overline{\Delta p}}{\Delta t} = \frac{2m\overline{v_x}}{\Delta t}
+  \end{equation}
+  and we know that $\Delta p = 2m\overline{v_x}$ because only the $x$-component of velocity would be affected by this collision because of our previous assumption. Therefore, the number of particles is, altogether,
+  \begin{equation*}
+    N = \frac{PA \Delta t}{2 m \overline{v_x}}. 
+  \end{equation*}
+\item[1(b).] First, we know that for each particle, by the pythagorean theorem, we know that the average total velocity is related to the average velocity in each direction (x, y, and z) by
+  \begin{equation*}
+    \overline{v^2} = \overline{v_x^2} + \overline{v_y^2} + \overline{v_z^2}, 
+  \end{equation*}
+  and none of these directions are particularly favored over each other, so they are all actually the same value: $\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2}$:
+  \begin{equation}\label{eq:3}
+    \overline{v^2} = 3\overline{v_x^2}.
+  \end{equation}
+  Now, we can return to equation \ref{eq:1} and substitute in \ref{eq:3} in the form
+  \begin{equation*}
+    \overline{F} = \frac{PA}{N} = \frac{2m\overline{v_x}}{\Delta t},
+  \end{equation*}
+  now, knowing that the cube has a length $\ell$ and $A = \ell^2$, we know that $\Delta t = 2\ell/\overline{v_x}$, which substitutes to
+  \begin{equation*}
+    F = \frac{P\ell^2}{N} = \frac{2m\overline{v_x}}{\left(\frac{2\ell}{\overline{v_x}}\right)} = \frac{m\overline{v_x^2}}{\ell},  
+  \end{equation*}
+  and by multiplying by $\ell$ to all terms, this simplifies to
+  \begin{equation*}
+    \frac{P\ell^2}{N} = \frac{PV}{N} = \frac{N k_B T}{N} = k_B T = m\overline{v_x^2}.
+  \end{equation*}
+  So, with this relation, we can divide by the mass on the last two terms for the relation
+  \begin{equation*}
+    \overline{v_x^2} = \frac{k_B T}{m}
+  \end{equation*}
+  then square root both sides to obtain
+  \begin{equation} \label{eq:4}
+    \sqrt{\overline{v_x^2}} = \sqrt{\frac{k_B T}{m}}.
+  \end{equation}
+\item[1(c)-1.] (\textit{Deriving the equation.}) Consider a singular particle. This particle will leave the box if it collides with this specific wall.
+\item[1(d)-2.] (\textit{Solving the differential equation.})
+\end{enumerate}
+\end{document}

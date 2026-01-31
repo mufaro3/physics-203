@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage{physics}
+
+\begin{document}
+\noindent
+Review: $\beta = 1/(k_B T)$ is the ``coldness'', and at a fixed temperature (coupled to a heat bath), the relative probability of being between two microstates $E_1,E_2$ with $E_2 = E_1 + \Delta$ is $P_{rel} = \exp(-\beta \Delta)$ or in other words,
+\begin{equation}
+  P(E) \propto \exp(-\beta E).
+\end{equation}
+The exact probability of being at any state of energy $E$ is
+\begin{equation}
+  P(E) = \Omega(E)  \exp(-\beta E)
+\end{equation}
+and $\Omega$ is the number of microstates for $E$, referred to as the ``multiplicity''.  Typically, this grows with respect to $E$. What this tells us is that higher energy states are always more improbable than lower energy states, but zero (or other) energy states are extremely unlikely (or often thermodynamically impossible) due to their number of available microstates.
+
+The sum of the probabilities across each state should always be 1, as it forms a probability distribution. If we want to find an expression for the probability $p_i$ for a specific state, we can start by taking the ratio between states
+\begin{align*}
+  \frac{P_j}{P_i} = \frac{\exp(-\beta E_j)}{\exp(-\beta E_i)}
+\end{align*}
+and then we can sum over $S_j$
+\begin{align*}
+  \frac{\sum_j P_j}{P_i} = \frac{\sum_j \exp(-\beta E_j)}{\exp(-\beta E_i)}
+\end{align*}
+knowing that $\sum P_j = 1$, and from there, we can define the partition function $Z$ as
+\begin{equation}
+  Z = \sum_j \exp(-\beta E_j)
+\end{equation}
+and then the probability becomes
+\begin{align*}
+  \frac{1}{P_i} = \frac{Z}{\exp(-\beta E_i)}
+\end{align*}
+and the final probability is therefore
+\begin{equation}
+  P_i = Z^{-1} \exp(-\beta E_i)
+\end{equation}
+Now that we know the probability in each state, we can obtain the average energy $\overline{E}$ as the weighted sum of the energies by probability
+\begin{equation}
+  \overline{E} = \sum_E P(E) E = Z^{-1} \sum_E \Omega(E) \exp(-\beta E) E
+\end{equation}
+Next, we have ideal gases. Ideal gases are created to describe gases with limited state variables (degrees of freedom) which are correlated in minimal ways. These are pressure, temperature, and volume, but only two of these are independent at a time due to the equation of state
+\begin{equation}
+  pV = nRT
+\end{equation}
+where $n = m/M_A$ is the number of moles of the gas and $M_A$ is the molecular mass of the substance. Working in molecules, this is
+\begin{equation}
+  pV = M k_B T
+\end{equation}
+where $M$ is the number of molecules (not the molecular mass).
+\end{document}
