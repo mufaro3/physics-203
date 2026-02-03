@@ -1,6 +1,10 @@
 \documentclass{article}
 \usepackage[a4paper, margin=1in]{geometry}
+\usepackage{siunitx}
 \usepackage{physics,parskip}
+
+\DeclareSIUnit{\atm}{atm}
+\DeclareSIUnit{\molecule}{molecule}
 
 \begin{document}
 Consider a cubic container where each wall has area $A$ with side lengths $\ell^2 = A$ for volume $V = \ell^3$. Assume that one of the walls lies in the $yz$ plane such that only the $x$-component of a particle's velocity will be normal to this wall and that only elastic collisions occur with the wall. Further, assume that the cube is filled with only homogeneous gas, so $\overline{m}=m$ (all of the equations are still general if we were to replace $m$ with $\overline{m}$).
@@ -47,9 +51,73 @@ Consider a cubic container where each wall has area $A$ with side lengths $\ell^
   \end{equation*}
   then square root both sides to obtain
   \begin{equation} \label{eq:4}
-    \sqrt{\overline{v_x^2}} = \sqrt{\frac{k_B T}{m}}.
+    v_{rms} = \sqrt{\overline{v_x^2}} = \sqrt{\frac{k_B T}{m}}.
   \end{equation}
-\item[1(c)-1.] (\textit{Deriving the equation.}) Consider a singular particle. This particle will leave the box if it collides with this specific wall.
-\item[1(d)-2.] (\textit{Solving the differential equation.})
+\item[1(c)-1.] (\textit{Deriving the equation.}) First, we have to consider a single particle once more. Again, only the $x$-component of the velocity determines the travel time or collision with the $yz$ wall, so if the particle takes $\dd{t}$ to travel to the wall, it went a length of $\overline{v_x}\dd{t}$ over the course of this travel in the $x$-direction. We can then denote $$\dd{V}_{col} = A \overline{v_x} \dd{t}$$ as being the collision volume, i.e., some partitioned volume of our particle chamber where the particles that collide with the wall within time period $\dd{t}$ must be located. Then, we can assume an even density of particles throughout the box, i.e., $\rho = N/V$, to determine the number of particles that collide in a time period $\dd{t}$ as $$\dd{N}_{col} = \rho \dd{V}_{col},$$ yielding the equation
+  \begin{equation} \label{eq:5}
+    \dd{N}_{col} = \rho A \overline{v_x} \dd{t} = \frac{A}{V} \overline{v_x} N \dd{t}
+  \end{equation}
+  as the number of particles that collide with the wall over time $\dd{t}$. Now, we know that this wall is actually missing, so all of the colliding particles are lost. That means that this can be converted into a differential equation in the form
+  \begin{equation*}
+    \dv{N}{t} = -\frac{A}{V} \overline{v_x} N.
+  \end{equation*}
+  Now, we can approximate $\overline{v_x}$ using equation \ref{eq:4} and constrain its motion to two dimensions, making
+  \begin{equation*}
+    \overline{v_x} = \frac{1}{2} \overline{v} \approx \frac{1}{2} v_{rms},
+  \end{equation*}
+  then, we can subsitute this in for
+  \begin{equation}
+    \dv{N}{t} = -\frac{A}{2V} \sqrt{\frac{k_B T}{m}} N
+  \end{equation}
+  yielding the final equation.
+\item[1(c)-2.] (\textit{Solving the differential equation.})
+  \begin{align*}
+    \int_{N(0)}^{N(t)} \frac{\dd{N'}}{N'} &= -\frac{A}{2V} \sqrt{\frac{k_B T}{m}} \int_{0}^t \dd{t'} \\
+    \ln \frac{N(t)}{N(0)} &= -\frac{A}{2V} \sqrt{\frac{k_B T}{m}} t \\
+    N(t) &= N(0)\exp\left[ -\frac{A}{2V} \sqrt{\frac{k_B T}{m}} t \right],
+  \end{align*}
+  so therefore, if we let
+  \begin{equation}
+    \tau = \frac{2V}{A} \sqrt{\frac{m}{k_B T}},
+  \end{equation}
+  then we get the equation
+  \begin{equation}
+    N(t) = N(0) \exp(-t/\tau)
+  \end{equation}
+\item[1(d)] Let's assume that room temperature is about 300 K. First, we need the average molecular mass of air, which is about 28.97 grams per mole. The variables we need for the characteristic time in SI units are therefore
+  \begin{align*}
+    A &= \SI{1}{\milli\meter\squared} = \SI{1e-6}{\meter\squared} \\
+    V &= \SI{1}{\liter} = \SI{1e-3}{\meter\cubed} \\
+    \overline{m} &= \frac{\overline{M_{air}}}{N_A} = \frac{\SI{28.97}{\gram\per\mol}}{N_A} = \SI{4.811e-26}{\kilo\gram\per molecule}
+  \end{align*}
+  and thus, the characteristic time is therefore
+  \begin{equation*}
+    \tau = \frac{2(\SI{1e-3}{\meter\cubed})}{\SI{1e-6}{\meter\squared}} \sqrt{\frac{(\SI{4.811e-26}{\kilo\gram})}{(\SI{1.381e-23}{\joule\per\kelvin}) (\SI{300}{\kelvin})}} = \SI{6.815}{\second}
+  \end{equation*}
+\item[1(e)] According to this (completely reliable) wordpress blog I found\footnote{https://supplelifeblog.wordpress.com/2016/05/12/tiresizeandairvolume/}, a ``standard" tire can be said to have a volume of 3.5 litres (and it seems that any volume within 1 to 4 litres is reasonable for an average bicycle). If it goes flat within about an hour, then we have the boundary condition
+  \begin{equation*}
+    N(\SI{1}{hour}) = \varepsilon
+  \end{equation*}
+  by assuming that the volume of the bicycle decreases to nil after an hour, and this has to be some value $\varepsilon > 0$. For simplicity, we can just assume that $\varepsilon = 1$ (and this is, obviously, an underestimate, but the true amount will still be somewhat negligible). We also have the initial condition of how much air should be in the tire to begin with based on the equation of state:
+  \begin{equation*}
+    N(0) = \frac{PV}{k_{B} T} = \frac{(\SI{1}{atm})(\SI{3.5}{\liter})(\SI{101.325}{\joule\per\liter\per\atm})}{(\SI{1.3806e-23}{\joule\per\kelvin})(\SI{300}{\kelvin})} = \SI{8.562e22}{\molecule}
+  \end{equation*}
+  Now, we can fairly easily solve for the time constant. After $\tau$ hours, it decreases to $N(0)/e$ molecules, so we can solve the equation
+  \begin{equation*}
+    N(\SI{1}{hour}) = N(0) \exp(-\frac{\SI{1}{hour}}{\tau}) = 1
+  \end{equation*}
+  to obtain $\tau$ as
+  \begin{equation*}
+    \tau = \frac{\SI{1}{hour}}{\ln N(0)} = \SI{0.0189}{hour} = \SI{68.04}{\second}.
+  \end{equation*}
+  Then, we can use the time constant alongside the volume to obtain the area of the hole as
+  \begin{equation*}
+    A = \frac{2V}{\tau} \sqrt{\frac{\overline{m}_{air}}{k_B T}} = \frac{2(\SI{1e-3}{\meter\cubed})}{\SI{68.04}{\second}} \sqrt{\frac{(\SI{4.811e-26}{\kilo\gram})}{(\SI{1.381e-23}{\joule\per\kelvin}) (\SI{300}{\kelvin})}} \approx \SI{1e-7}{\meter\squared} = \SI{0.1}{\milli\meter\squared}.
+  \end{equation*}
+\item[1(f)] From what I can tell, the dog that dies in Jules Verne's novel \textit{Around the Moon} was Satellite, and its breed is left undetermined. So, we can take an example of a real space dog that unfortunately perished in orbit: Laika.
+
+  The real Laika's size isn't formally recorded, but we can estimate based on knowing that Laika was 5 kilograms in weight and likely part-husky and part-terrier, so if we estimate that Satellite died upright and entered rigor mortis immediately, we can approximate the dog as a rectangular prism where the area of the smallest face is the length and width of the dog, and a realistic length and width for Laika, given her assumed breed and weight, arearound 60 centimetres in length and 18 centimetres in width for a total cross-sectional area of 1080 square centimetres.
+
+  So, let's assume that our window is slightly above the size to fit the dog through along its smallest face at 1200 square centimetres. Once again, we assumed that the dog was a perfect rectangular prism such that its mass is distributed evenly throughout the prism, so the actual exposed face of the window while the dog is being defenestrated is 120 square centimetres. Let's also assume that this whole process, from opening to closing, takes just 10 seconds. Let's also assume that the ship is the size of 
 \end{enumerate}
 \end{document}
